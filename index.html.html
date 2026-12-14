@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Từ Vựng Tiếng Anh Y Khoa - Nghe, Nói, Viết & Mẹo Nhớ</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --subtext: #64748b;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --badge-n: #dbeafe;
+      --badge-n-text: #1e40af;
+      --badge-np: #e0e7ff;
+      --badge-np-text: #3730a3;
+      --badge-adj: #fef3c7;
+      --badge-adj-text: #92400e;
+      --badge-v: #dcfce7;
+      --badge-v-text: #166534;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --subtext: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --badge-n: #1e3a8a;
+      --badge-n-text: #bfdbfe;
+      --badge-np: #312e81;
+      --badge-np-text: #c7d2fe;
+      --badge-adj: #78350f;
+      --badge-adj-text: #fde68a;
+      --badge-v: #14532d;
+      --badge-v-text: #bbf7d0;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); transition: 0.25s; line-height: 1.5; padding-bottom: 40px; }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 { font-size: 1.15rem; color: var(--primary); font-weight: 700; }
+    .brand p { font-size: 0.8rem; color: var(--subtext); }
+
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: var(--primary-hover); color: #fff; }
+    button.active-tab { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .container { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tabs button { justify-content: center; padding: 10px; font-size: 0.9rem; }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    select, input[type="text"], textarea {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    /* Card Style */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Badges for Parts of Speech */
+    .pos-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .pos-n { background: var(--badge-n); color: var(--badge-n-text); }
+    .pos-np { background: var(--badge-np); color: var(--badge-np-text); }
+    .pos-adj { background: var(--badge-adj); color: var(--badge-adj-text); }
+    .pos-v { background: var(--badge-v); color: var(--badge-v-text); }
+
+    /* Vocab List Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .vocab-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: 0.2s;
+    }
+    .vocab-item:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .word-title { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+    .ipa { font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif; color: var(--subtext); font-size: 0.92rem; }
+    .meaning { font-weight: 600; font-size: 1rem; margin-top: 4px; }
+    .tip-box {
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--subtext);
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Practice Box (Speaking & Writing) */
+    .practice-box { text-align: center; max-width: 620px; margin: 0 auto; }
+    .big-word { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 10px 0 4px; }
+    .big-ipa { font-size: 1.1rem; color: var(--subtext); margin-bottom: 12px; }
+    .audio-controls { display: flex; justify-content: center; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+
+    .mic-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 1.6rem;
+      justify-content: center;
+      margin: 12px auto;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+    }
+    .mic-btn.recording {
+      background: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+      70% { box-shadow: 0 0 0 16px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      min-height: 70px;
+    }
+
+    .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+
+    /* Table for Tips */
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+    th { background: var(--bg); color: var(--primary); }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: var(--card);
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>🩺 Từ Vựng Tiếng Anh Y Khoa (Unit 1)</h1>
+    <p>Nghe chuẩn • AI Check Nói • Luyện Viết • Phân loại Từ loại & Mẹo nhớ</p>
+  </div>
+  <div class="header-actions">
+    <button onclick="openImportModal()">➕ Nhập từ mới</button>
+    <button onclick="shareApp()">🔗 Chia sẻ nhóm</button>
+    <button onclick="toggleTheme()" id="themeBtn">🌙 Giao diện tối</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button class="active-tab" onclick="switchTab('list', this)">📚 Danh sách & Nghe</button>
+    <button onclick="switchTab('speak', this)">🎙️ Luyện Nói (AI Check)</button>
+    <button onclick="switchTab('write', this)">✍️ Luyện Viết</button>
+    <button onclick="switchTab('listen', this)">🎧 Nghe chép / Chọn</button>
+    <button onclick="switchTab('tips', this)">💡 Mẹo học & Từ loại</button>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar" id="filterBar">
+    <div class="filter-group">
+      <strong>Lọc từ loại:</strong>
+      <select id="posFilter" onchange="applyFilter()">
+        <option value="ALL">Tất cả từ loại (32 từ)</option>
+        <option value="n">Danh từ (n)</option>
+        <option value="n.p">Cụm danh từ (n.p)</option>
+        <option value="adj">Tính từ (adj)</option>
+        <option value="v">Động từ (v)</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Tìm từ hoặc nghĩa..." oninput="applyFilter()" />
+    </div>
+    <div class="filter-group">
+      <label style="font-size:0.85rem;">Giọng đọc:</label>
+      <select id="voiceSelect">
+        <option value="en-US">Anh - Mỹ (US)</option>
+        <option value="en-GB">Anh - Anh (UK)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TAB 1: DANH SÁCH & NGHE -->
+  <div id="tab-list">
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+
+  <!-- TAB 2: LUYỆN NÓI (AI CHECK) -->
+  <div id="tab-speak" class="hidden">
+    <div class="card practice-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="speakCounter" style="font-weight:600; color:var(--subtext);">Từ 1 / 32</span>
+        <span id="speakPosBadge" class="pos-badge pos-n">Danh từ (n)</span>
+      </div>
+
+      <div class="big-word" id="speakWord">Cardiologist</div>
+      <div class="big-ipa" id="speakIpa">/ˌkɑːr.diˈɒl.ə.dʒɪst/</div>
+      <div style="font-size:1.1rem; font-weight:600;" id="speakMeaning">Bác sĩ tim mạch</div>
+
+      <div class="audio-controls">
+        <button onclick="speakCurrent(1.0)">🔊 Nghe mẫu</button>
+        <button onclick="speakCurrent(0.65)">🐢 Nghe chậm</button>
+      </div>
+
+      <p style="font-size:0.88rem; color:var(--subtext); margin-top:10px;">
+        Bấm nút Micro bên dưới và đọc to từ tiếng Anh:
+      </p>
+      <button class="mic-btn" id="micBtn" onclick="startSpeechCheck()" title="Bấm để nói">🎙️</button>
+      <div id="micStatus" style="font-size:0.85rem; color:var(--subtext);">Sẵn sàng thu âm</div>
+
+      <div class="result-box" id="speakResult">
+        Kết quả nhận diện giọng nói và chấm điểm sẽ hiện ở đây...
+      </div>
+
+      <div class="tip-box" id="speakTip" style="text-align:left; margin-top:12px;"></div>
+
+      <div class="nav-row">
+        <button onclick="prevCard()">⬅️ Từ trước</button>
+        <button onclick="randomCard()">🔀 Ngẫu nhiên</button>
+        <button class="primary" onclick="nextCard()">Từ tiếp theo ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: LUYỆN VIẾT -->
+  <div id="tab-write" class="hidden">
+    <div class="card practice-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="writeCounter" style="font-weight:600; color:var(--subtext);">Từ 1 / 32</span>
+        <span id="writePosBadge" class="pos-badge pos-n">Danh từ (n)</span>
+      </div>
+
+      <p style="color:var(--subtext); margin-top:12px;">Nghĩa tiếng Việt:</p>
+      <div style="font-size:1.4rem; font-weight:700; margin:6px 0;" id="writeMeaning">Bác sĩ tim mạch</div>
+      <div class="big-ipa" id="writeIpa">/ˌkɑːr.diˈɒl.ə.dʒɪst/</div>
+
+      <div class="audio-controls">
+        <button onclick="speakCurrent(1.0)">🔊 Nghe phát âm</button>
+        <button onclick="showWriteHint()">💡 Gợi ý chữ cái</button>
+      </div>
+
+      <input type="text" id="writeInput" placeholder="Gõ từ tiếng Anh vào đây..." 
+             style="width:100%; max-width:380px; font-size:1.15rem; text-align:center; padding:12px; margin:10px 0;"
+             onkeydown="if(event.key==='Enter') checkWriting()" />
+      <br/>
+      <button class="primary" onclick="checkWriting()" style="padding:10px 24px;">✅ Kiểm tra chính tả</button>
+
+      <div class="result-box" id="writeResult">
+        Nhập từ và bấm Kiểm tra (hoặc nhấn phím Enter)
+      </div>
+
+      <div class="tip-box" id="writeTip" style="text-align:left; margin-top:12px;"></div>
+
+      <div class="nav-row">
+        <button onclick="prevCard()">⬅️ Từ trước</button>
+        <button onclick="randomCard()">🔀 Ngẫu nhiên</button>
+        <button class="primary" onclick="nextCard()">Từ tiếp theo ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: LUYỆN NGHE TRẮC NGHIỆM -->
+  <div id="tab-listen" class="hidden">
+    <div class="card practice-box">
+      <h3>🎧 Nghe phát âm và chọn nghĩa đúng</h3>
+      <p style="color:var(--subtext); font-size:0.9rem; margin-bottom:14px;">Bấm nút loa để nghe từ tiếng Anh và chọn đáp án tiếng Việt tương ứng</p>
+      
+      <div class="audio-controls">
+        <button class="primary" onclick="playListenQuiz(1.0)" style="padding:12px 22px; font-size:1rem;">🔊 Nghe từ cần tìm</button>
+        <button onclick="playListenQuiz(0.65)">🐢 Nghe chậm</button>
+      </div>
+
+      <div id="listenOptions" style="display:grid; gap:10px; margin-top:16px; text-align:left;"></div>
+      <div class="result-box" id="listenFeedback" style="margin-top:14px;">Chọn một đáp án ở trên...</div>
+
+      <div style="margin-top:14px;">
+        <button class="primary" onclick="generateListenQuiz()">➡️ Câu nghe tiếp theo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: MẸO HỌC & PHÂN BIỆT TỪ LOẠI -->
+  <div id="tab-tips" class="hidden">
+    <div class="card">
+      <h2 style="color:var(--primary); margin-bottom:10px;">1. Cách nhận biết Từ loại (Parts of Speech) cho người mất gốc</h2>
+      <ul style="padding-left:20px; display:grid; gap:8px;">
+        <li><span class="pos-badge pos-n">Danh từ (n)</span> Chỉ người, bộ phận cơ thể, bệnh lý hoặc khoa phòng (VD: <i>surgeon, cardiology, basement</i>). Thường đứng sau <i>a / an / the</i> hoặc làm chủ ngữ.</li>
+        <li><span class="pos-badge pos-np">Cụm danh từ (n.p)</span> Hai hay nhiều từ ghép lại thành khái niệm y khoa (VD: <i>heart surgery, blood pressure</i>). <b>Mẹo dịch:</b> Dịch ngược từ sau ra trước: <i>heart</i> (tim) + <i>surgery</i> (phẫu thuật) → phẫu thuật tim.</li>
+        <li><span class="pos-badge pos-adj">Tính từ (adj)</span> Mô tả tính chất, trạng thái (VD: <i>accessible, pregnant</i>). Thường đứng trước danh từ hoặc sau động từ <i>to be (is/are/feel)</i>.</li>
+        <li><span class="pos-badge pos-v">Động từ (v)</span> Chỉ hành động thăm khám, điều trị (VD: <i>examine, treat</i>). Thay đổi theo thì (thêm <i>-ed, -s/-es</i>).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="color:var(--primary); margin-bottom:10px;">2. Bảng Gốc từ & Hậu tố Y khoa (Nhớ nhanh 70% từ vựng)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Gốc từ / Hậu tố</th>
+            <th>Nghĩa gốc</th>
+            <th>Cách nhận diện & Ví dụ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>-ology</strong></td><td>Khoa / Ngành học</td><td>Danh từ chỉ chuyên khoa: <i>Cardiology, Dermatology, Radiology, Pathology</i></td></tr>
+          <tr><td><strong>-ologist</strong></td><td>Bác sĩ chuyên khoa</td><td>Đổi <i>-y</i> thành <i>-ist</i> để chỉ người: <i>Cardiologist, Radiologist, Anesthesiologist</i></td></tr>
+          <tr><td><strong>-ician / -ist</strong></td><td>Chuyên gia / Nhân viên</td><td>Chỉ người làm nghề: <i>Pediatrician, Obstetrician, Pharmacist, Receptionist</i></td></tr>
+          <tr><td><strong>Cardi(o)-</strong></td><td>Tim</td><td><i>Cardiology</i> (Khoa Tim mạch), <i>Cardiologist</i> (BS Tim mạch)</td></tr>
+          <tr><td><strong>Ped(i)-</strong></td><td>Trẻ em</td><td><i>Pediatrics</i> (Khoa Nhi), <i>Pediatrician</i> (BS Nhi)</td></tr>
+          <tr><td><strong>Derm(a)-</strong></td><td>Da</td><td><i>Dermatology</i> (Khoa Da liễu)</td></tr>
+          <tr><td><strong>Ortho-</strong></td><td>Thẳng / Chỉnh xương</td><td><i>Orthopedics</i> (Chấn thương chỉnh hình)</td></tr>
+          <tr><td><strong>Obstetr-</strong></td><td>Sản khoa / Đỡ đẻ</td><td><i>Obstetrics</i> (Khoa Sản), <i>Obstetrician</i> (BS Sản)</td></tr>
+          <tr><td><strong>Radi(o)-</strong></td><td>Tia bức xạ / Hình ảnh</td><td><i>Radiology</i> (Chẩn đoán hình ảnh), <i>Radiologist</i> (BS CĐHA)</td></tr>
+          <tr><td><strong>Anesthes-</strong></td><td>Mất cảm giác / Gây mê</td><td><i>Anesthesiologist</i> (Bác sĩ gây mê hồi sức)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nhập từ mới -->
+<div class="modal" id="importModal">
+  <div class="modal-content">
+    <h3 style="color:var(--primary); margin-bottom:8px;">➕ Thêm hoặc Thay thế Danh sách Từ vựng</h3>
+    <p style="font-size:0.85rem; color:var(--subtext); margin-bottom:10px;">
+      Nhập mỗi từ 1 dòng theo định dạng: <code>Từ tiếng Anh | Phiên âm | Từ loại (n/n.p/adj/v) | Nghĩa tiếng Việt | Mẹo nhớ</code>
+    </p>
+    <textarea id="bulkInput" rows="10" style="width:100%; font-family:monospace; font-size:0.85rem;" placeholder="Ví dụ:
+Fever | /ˈfiː.vər/ | n | Sốt | Nhiệt độ cơ thể tăng cao
+Examine | /ɪɡˈzæm.ɪn/ | v | Thăm khám | Bác sĩ khám cho bệnh nhân"></textarea>
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap;">
+      <button onclick="resetDefaultVocab()">🔄 Khôi phục 32 từ gốc Unit 1</button>
+      <button onclick="closeImportModal()">Hủy</button>
+      <button class="primary" onclick="importVocab(false)">➕ Thêm vào danh sách</button>
+      <button class="primary" onclick="importVocab(true)">💾 Thay thế toàn bộ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Dữ liệu 32 từ vựng chuẩn từ Unit 1 - Hospital Staff & Practice 1
+  const DEFAULT_VOCAB = [
+    { word: "Cardiologist", ipa: "/ˌkɑːr.diˈɒl.ə.dʒɪst/", pos: "n", meaning: "Bác sĩ tim mạch", tip: "Cardi(o) (tim) + -ologist (bác sĩ). Khám bệnh tim." },
+    { word: "Pediatrician", ipa: "/ˌpiː.di.əˈtrɪʃ.ən/", pos: "n", meaning: "Bác sĩ nhi khoa", tip: "Ped- (trẻ em) + -ician. Khám cho trẻ em." },
+    { word: "Anesthesiologist", ipa: "/ˌæn.əsˌθiː.ziˈɒl.ə.dʒɪst/", pos: "n", meaning: "Bác sĩ gây mê hồi sức", tip: "Gây mê và giảm đau (pain relief) khi mổ." },
+    { word: "Receptionist", ipa: "/rɪˈsep.ʃən.ɪst/", pos: "n", meaning: "Nhân viên lễ tân", tip: "Trực ở sảnh chính (main lobby), đón tiếp & chỉ đường." },
+    { word: "Radiologist", ipa: "/ˌreɪ.diˈɒl.ə.dʒɪst/", pos: "n", meaning: "Bác sĩ chẩn đoán hình ảnh", tip: "Đọc phim X-quang (X-ray) và chụp MRI." },
+    { word: "Lab technician", ipa: "/læb tekˈnɪʃ.ən/", pos: "n.p", meaning: "Kỹ thuật viên xét nghiệm", tip: "Lab = phòng xét nghiệm. Phân tích mẫu máu/nước tiểu." },
+    { word: "Pharmacist", ipa: "/ˈfɑːr.mə.sɪst/", pos: "n", meaning: "Dược sĩ", tip: "Làm ở nhà thuốc (pharmacy), cấp phát thuốc theo đơn." },
+    { word: "General practitioner", ipa: "/ˌdʒen.rəl prækˈtɪʃ.ən.ər/", pos: "n.p", meaning: "Bác sĩ đa khoa (BS tổng quát)", tip: "Viết tắt: GP. Khám các bệnh thông thường (như cảm lạnh)." },
+    { word: "Obstetrician", ipa: "/ˌɒb.stəˈtrɪʃ.ən/", pos: "n", meaning: "Bác sĩ sản khoa", tip: "Theo dõi thai phụ (pregnant women) và đỡ đẻ." },
+    { word: "Surgeon", ipa: "/ˈsɜːr.dʒən/", pos: "n", meaning: "Bác sĩ phẫu thuật", tip: "Người trực tiếp cầm dao mổ (cuts open the body)." },
+    { word: "Pediatrics", ipa: "/ˌpiː.diˈæt.rɪks/", pos: "n", meaning: "Khoa Nhi / Nhi khoa", tip: "Lưu ý: Dù có chữ 's' ở cuối vẫn chia động từ số ít." },
+    { word: "Orthopedics", ipa: "/ˌɔːr.θəˈpiː.dɪks/", pos: "n", meaning: "Khoa Chấn thương chỉnh hình", tip: "Chuyên về xương, khớp, gãy tay/chân. Chia số ít." },
+    { word: "Dermatology", ipa: "/ˌdɜːr.məˈtɒl.ə.dʒi/", pos: "n", meaning: "Khoa Da liễu", tip: "Derma (da). Khám phát ban (rash), ngứa (itching)." },
+    { word: "Obstetrics", ipa: "/əbˈstet.rɪks/", pos: "n", meaning: "Khoa Sản / Sản khoa", tip: "Chăm sóc tiền sản (prenatal care) và sinh nở. Chia số ít." },
+    { word: "Radiology", ipa: "/ˌreɪ.diˈɒl.ə.dʒi/", pos: "n", meaning: "Khoa Chẩn đoán hình ảnh", tip: "Nơi chụp X-quang, CT, MRI." },
+    { word: "Cardiology", ipa: "/ˌkɑːr.diˈɒl.ə.dʒi/", pos: "n", meaning: "Khoa Tim mạch", tip: "Nơi điều trị đau ngực, rối loạn nhịp tim." },
+    { word: "Pathology", ipa: "/pəˈθɒl.ə.dʒi/", pos: "n", meaning: "Khoa Giải phẫu bệnh / Bệnh học", tip: "Nghiên cứu bản chất bệnh qua mẫu mô/xét nghiệm." },
+    { word: "Surgery", ipa: "/ˈsɜːr.dʒər.i/", pos: "n", meaning: "Khoa Ngoại / Ca phẫu thuật", tip: "Vừa chỉ chuyên khoa, vừa chỉ ca mổ (= operation)." },
+    { word: "Emergency", ipa: "/ɪˈmɜːr.dʒən.si/", pos: "n", meaning: "Khoa Cấp cứu / Khẩn cấp", tip: "Emergency Department (ED/ER) = Khoa Cấp cứu." },
+    { word: "Pharmacy", ipa: "/ˈfɑːr.mə.si/", pos: "n", meaning: "Nhà thuốc / Khoa Dược", tip: "Nơi bệnh nhân đến lấy thuốc kê đơn." },
+    { word: "Directory", ipa: "/daɪˈrek.tər.i/", pos: "n", meaning: "Danh bạ / Bảng chỉ dẫn", tip: "Hospital directory: bảng ghi tên bác sĩ, tầng, số phòng." },
+    { word: "Analysis", ipa: "/əˈnæl.ə.sɪs/", pos: "n", meaning: "Sự phân tích / Xét nghiệm", tip: "Phân tích mẫu bệnh phẩm (blood/urine analysis)." },
+    { word: "Test results", ipa: "/test rɪˈzʌlts/", pos: "n.p", meaning: "Kết quả xét nghiệm", tip: "Result = kết quả. Nhận ở phòng xét nghiệm." },
+    { word: "Pregnancy", ipa: "/ˈpreɡ.nən.si/", pos: "n", meaning: "Thai kỳ / Sự mang thai", tip: "Danh từ của tính từ 'pregnant' (đang mang thai)." },
+    { word: "Elevator", ipa: "/ˈel.ɪ.veɪ.tər/", pos: "n", meaning: "Thang máy", tip: "Tiếng Anh Mỹ (Anh Anh dùng 'lift'). Dùng đi giữa các tầng." },
+    { word: "Basement", ipa: "/ˈbeɪs.mənt/", pos: "n", meaning: "Tầng hầm", tip: "Tầng dưới mặt đất của bệnh viện." },
+    { word: "Accessible", ipa: "/əkˈses.ə.bəl/", pos: "adj", meaning: "Có thể tiếp cận / Dễ đi vào", tip: "Hay dùng cho lối đi dành cho xe lăn, người khuyết tật." },
+    { word: "Entrance", ipa: "/ˈen.trəns/", pos: "n", meaning: "Lối vào / Cổng vào", tip: "Trái nghĩa với Exit (lối ra)." },
+    { word: "Prescription drug", ipa: "/prɪˈskrɪp.ʃən drʌɡ/", pos: "n.p", meaning: "Thuốc kê đơn", tip: "Thuốc bắt buộc phải có đơn bác sĩ mới mua được." },
+    { word: "Heart diseases", ipa: "/hɑːrt dɪˈziː.zɪz/", pos: "n.p", meaning: "Các bệnh về tim", tip: "Disease = bệnh lý. Số nhiều thêm -s." },
+    { word: "Heart surgery", ipa: "/hɑːrt ˈsɜːr.dʒər.i/", pos: "n.p", meaning: "Phẫu thuật tim", tip: "Ca mổ tim." },
+    { word: "Pain relief", ipa: "/peɪn rɪˈliːf/", pos: "n.p", meaning: "Sự giảm đau", tip: "Pain (đau) + relief (làm dịu đi)." }
+  ];
+
+  let vocabList = JSON.parse(localStorage.getItem("med_vocab_v1")) || [...DEFAULT_VOCAB];
+  let filteredList = [...vocabList];
+  let currentIndex = 0;
+  let listenQuizTarget = null;
+
+  // Map nhãn từ loại
+  function getPosLabel(pos) {
+    const p = (pos || "n").toLowerCase().trim();
+    if (p === "n") return { text: "Danh từ (n)", cls: "pos-n" };
+    if (p === "n.p" || p === "np") return { text: "Cụm danh từ (n.p)", cls: "pos-np" };
+    if (p === "adj") return { text: "Tính từ (adj)", cls: "pos-adj" };
+    if (p === "v") return { text: "Động từ (v)", cls: "pos-v" };
+    return { text: pos, cls: "pos-n" };
+  }
+
+  // Phát âm bằng Web Speech API
+  function speakText(text, rate = 1.0) {
+    if (!("speechSynthesis" in window)) {
+      alert("Trình duyệt của bạn không hỗ trợ đọc tự động.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = document.getElementById("voiceSelect").value || "en-US";
+    utter.rate = rate;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function speakCurrent(rate = 1.0) {
+    if (filteredList.length === 0) return;
+    speakText(filteredList[currentIndex].word, rate);
+  }
+
+  // Render danh sách thẻ từ
+  function renderList() {
+    const grid = document.getElementById("vocabGrid");
+    grid.innerHTML = "";
+    if (filteredList.length === 0) {
+      grid.innerHTML = `<p style="color:var(--subtext);">Không tìm thấy từ vựng phù hợp.</p>`;
+      return;
+    }
+    filteredList.forEach((item, idx) => {
+      const posInfo = getPosLabel(item.pos);
+      const card = document.createElement("div");
+      card.className = "vocab-item";
+      card.innerHTML = `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="word-title">${item.word}</span>
+            <span class="pos-badge ${posInfo.cls}">${posInfo.text}</span>
+          </div>
+          <div class="ipa">${item.ipa || ""}</div>
+          <div class="meaning">${item.meaning}</div>
+        </div>
+        <div class="tip-box">💡 ${item.tip || "Không có ghi chú"}</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button onclick="speakText('${item.word.replace(/'/g, "\\'")}', 1.0)">🔊 Nghe</button>
+          <button onclick="speakText('${item.word.replace(/'/g, "\\'")}', 0.65)">🐢 Chậm</button>
+          <button onclick="jumpToPractice(${idx}, 'speak')">🎙️ Luyện nói</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function applyFilter() {
+    const pos = document.getElementById("posFilter").value;
+    const kw = document.getElementById("searchInput").value.toLowerCase().trim();
+    filteredList = vocabList.filter(item => {
+      const matchPos = pos === "ALL" || item.pos.toLowerCase() === pos.toLowerCase();
+      const matchKw = !kw || item.word.toLowerCase().includes(kw) || item.meaning.toLowerCase().includes(kw);
+      return matchPos && matchKw;
+    });
+    currentIndex = 0;
+    renderList();
+    updatePracticeCards();
+  }
+
+  function jumpToPractice(idx, tabName) {
+    currentIndex = idx;
+    const tabBtn = document.querySelectorAll(".tabs button")[tabName === "speak" ? 1 : 2];
+    switchTab(tabName, tabBtn);
+  }
+
+  // Cập nhật giao diện thẻ Nói và Viết
+  function updatePracticeCards() {
+    if (filteredList.length === 0) return;
+    if (currentIndex >= filteredList.length) currentIndex = 0;
+    const item = filteredList[currentIndex];
+    const posInfo = getPosLabel(item.pos);
+    const counterText = `Từ ${currentIndex + 1} / ${filteredList.length}`;
+
+    // Tab Nói
+    document.getElementById("speakCounter").textContent = counterText;
+    document.getElementById("speakWord").textContent = item.word;
+    document.getElementById("speakIpa").textContent = item.ipa;
+    document.getElementById("speakMeaning").textContent = item.meaning;
+    document.getElementById("speakTip").innerHTML = `💡 <b>Mẹo nhớ:</b> ${item.tip}`;
+    const sBadge = document.getElementById("speakPosBadge");
+    sBadge.textContent = posInfo.text;
+    sBadge.className = `pos-badge ${posInfo.cls}`;
+    document.getElementById("speakResult").innerHTML = "Kết quả nhận diện giọng nói và chấm điểm sẽ hiện ở đây...";
+
+    // Tab Viết
+    document.getElementById("writeCounter").textContent = counterText;
+    document.getElementById("writeMeaning").textContent = item.meaning;
+    document.getElementById("writeIpa").textContent = item.ipa;
+    document.getElementById("writeTip").innerHTML = `💡 <b>Mẹo nhớ:</b> ${item.tip}`;
+    const wBadge = document.getElementById("writePosBadge");
+    wBadge.textContent = posInfo.text;
+    wBadge.className = `pos-badge ${posInfo.cls}`;
+    document.getElementById("writeInput").value = "";
+    document.getElementById("writeResult").innerHTML = "Nhập từ và bấm Kiểm tra (hoặc nhấn phím Enter)";
+  }
+
+  function nextCard() {
+    currentIndex = (currentIndex + 1) % filteredList.length;
+    updatePracticeCards();
+  }
+  function prevCard() {
+    currentIndex = (currentIndex - 1 + filteredList.length) % filteredList.length;
+    updatePracticeCards();
+  }
+  function randomCard() {
+    currentIndex = Math.floor(Math.random() * filteredList.length);
+    updatePracticeCards();
+  }
+
+  // AI CHECK PHÁT ÂM (Speech Recognition + Thuật toán chấm điểm Levenshtein)
+  function startSpeechCheck() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      document.getElementById("speakResult").innerHTML = 
+        `<span style="color:var(--danger);">⚠️ Trình duyệt này không hỗ trợ nhận diện giọng nói (hoặc đang bị chặn trong khung nhúng Google Sites). Hãy mở link trực tiếp bằng <b>Google Chrome</b> hoặc <b>Safari</b>!</span>`;
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = document.getElementById("voiceSelect").value || "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    const micBtn = document.getElementById("micBtn");
+    const status = document.getElementById("micStatus");
+    micBtn.classList.add("recording");
+    status.textContent = "🔴 Đang nghe... Hãy đọc to từ tiếng Anh!";
+
+    recognition.onresult = (event) => {
+      const spoken = event.results[0][0].transcript.trim();
+      const target = filteredList[currentIndex].word.trim();
+      evaluatePronunciation(spoken, target);
+    };
+
+    recognition.onerror = (e) => {
+      status.textContent = "Lỗi thu âm: " + e.error + ". Hãy kiểm tra quyền Micro.";
+    };
+
+    recognition.onend = () => {
+      micBtn.classList.remove("recording");
+      status.textContent = "Bấm Micro để đọc lại";
+    };
+
+    recognition.start();
+  }
+
+  function similarity(s1, s2) {
+    s1 = s1.toLowerCase().replace(/[^a-z0-9\s]/g, "");
+    s2 = s2.toLowerCase().replace(/[^a-z0-9\s]/g, "");
+    if (s1 === s2) return 100;
+    const costs = [];
+    for (let i = 0; i <= s1.length; i++) {
+      let lastValue = i;
+      for (let j = 0; j <= s2.length; j++) {
+        if (i === 0) costs[j] = j;
+        else if (j > 0) {
+          let newValue = costs[j - 1];
+          if (s1.charAt(i - 1) !== s2.charAt(j - 1))
+            newValue = Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
+          costs[j - 1] = lastValue;
+          lastValue = newValue;
+        }
+      }
+      if (i > 0) costs[s2.length] = lastValue;
+    }
+    const maxLen = Math.max(s1.length, s2.length);
+    return maxLen === 0 ? 100 : Math.round(((maxLen - costs[s2.length]) / maxLen) * 100);
+  }
+
+  function evaluatePronunciation(spoken, target) {
+    const score = similarity(spoken, target);
+    let badge = "";
+    if (score >= 85) badge = `<span style="color:var(--success); font-weight:700;">🎉 Tuyệt vời! (${score}%)</span>`;
+    else if (score >= 60) badge = `<span style="color:var(--warning); font-weight:700;">👍 Khá tốt, gần chuẩn (${score}%)</span>`;
+    else badge = `<span style="color:var(--danger); font-weight:700;">🔄 Chưa khớp, hãy nghe mẫu và đọc lại (${score}%)</span>`;
+
+    document.getElementById("speakResult").innerHTML = `
+      <div>${badge}</div>
+      <div style="margin-top:6px;">Bạn đã đọc: <strong>"${spoken}"</strong></div>
+      <div>Từ chuẩn: <strong>"${target}"</strong></div>
+    `;
+  }
+
+  // KIỂM TRA VIẾT CHÍNH TẢ
+  function showWriteHint() {
+    const target = filteredList[currentIndex].word;
+    const masked = target.split("").map((ch, i) => (i === 0 || ch === " " ? ch : "_")).join(" ");
+    document.getElementById("writeResult").innerHTML = `💡 Gợi ý (${target.length} ký tự): <strong>${masked}</strong>`;
+  }
+
+  function checkWriting() {
+    const userVal = document.getElementById("writeInput").value.trim();
+    const target = filteredList[currentIndex].word.trim();
+    if (!userVal) return;
+
+    if (userVal.toLowerCase() === target.toLowerCase()) {
+      document.getElementById("writeResult").innerHTML = 
+        `<span style="color:var(--success); font-weight:700;">✅ Chính xác 100%!</span> Đáp án: <strong>${target}</strong>`;
+      speakCurrent(1.0);
+    } else {
+      document.getElementById("writeResult").innerHTML = 
+        `<span style="color:var(--danger); font-weight:700;">❌ Chưa đúng chính tả!</span><br/>Bạn gõ: <s>${userVal}</s> → Đáp án đúng: <strong style="color:var(--primary);">${target}</strong>`;
+    }
+  }
+
+  // LUYỆN NGHE TRẮC NGHIỆM
+  function generateListenQuiz() {
+    if (vocabList.length < 4) return;
+    listenQuizTarget = vocabList[Math.floor(Math.random() * vocabList.length)];
+    const options = [listenQuizTarget];
+    while (options.length < 4) {
+      const rand = vocabList[Math.floor(Math.random() * vocabList.length)];
+      if (!options.some(o => o.word === rand.word)) options.push(rand);
+    }
+    options.sort(() => Math.random() - 0.5);
+
+    const box = document.getElementById("listenOptions");
+    box.innerHTML = "";
+    options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.style.width = "100%";
+      btn.style.padding = "12px";
+      btn.style.justifyContent = "flex-start";
+      btn.innerHTML = `<strong>${opt.meaning}</strong> <span style="color:var(--subtext); font-size:0.82rem;">(${getPosLabel(opt.pos).text})</span>`;
+      btn.onclick = () => {
+        if (opt.word === listenQuizTarget.word) {
+          btn.style.borderColor = "var(--success)";
+          btn.style.background = "var(--badge-v)";
+          document.getElementById("listenFeedback").innerHTML = 
+            `<span style="color:var(--success); font-weight:700;">✅ Chính xác!</span> Đó là từ <strong>${listenQuizTarget.word}</strong> (${listenQuizTarget.ipa})`;
+        } else {
+          btn.style.borderColor = "var(--danger)";
+          document.getElementById("listenFeedback").innerHTML = 
+            `<span style="color:var(--danger); font-weight:700;">❌ Sai rồi!</span> Đáp án đúng là: <strong>${listenQuizTarget.word}</strong> - ${listenQuizTarget.meaning}`;
+        }
+      };
+      box.appendChild(btn);
+    });
+    document.getElementById("listenFeedback").textContent = "Chọn một đáp án ở trên...";
+    playListenQuiz(1.0);
+  }
+
+  function playListenQuiz(rate = 1.0) {
+    if (!listenQuizTarget) generateListenQuiz();
+    else speakText(listenQuizTarget.word, rate);
+  }
+
+  // CHUYỂN TAB
+  function switchTab(tabName, btnEl) {
+    ["list", "speak", "write", "listen", "tips"].forEach(t => {
+      document.getElementById("tab-" + t).classList.add("hidden");
+    });
+    document.getElementById("tab-" + tabName).classList.remove("hidden");
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active-tab"));
+    if (btnEl) btnEl.classList.add("active-tab");
+
+    document.getElementById("filterBar").style.display = (tabName === "tips" || tabName === "listen") ? "none" : "flex";
+    if (tabName === "listen" && !listenQuizTarget) generateListenQuiz();
+    updatePracticeCards();
+  }
+
+  // NHẬP TỪ MỚI / CHIA SẺ
+  function openImportModal() { document.getElementById("importModal").classList.add("open"); }
+  function closeImportModal() { document.getElementById("importModal").classList.remove("open"); }
+
+  function importVocab(replaceAll) {
+    const raw = document.getElementById("bulkInput").value.trim();
+    if (!raw) return;
+    const lines = raw.split("\n");
+    const parsed = [];
+    lines.forEach(line => {
+      const parts = line.split("|").map(s => s.trim());
+      if (parts.length >= 4) {
+        parsed.push({
+          word: parts[0],
+          ipa: parts[1] || "",
+          pos: parts[2] || "n",
+          meaning: parts[3],
+          tip: parts[4] || ""
+        });
+      }
+    });
+    if (parsed.length === 0) {
+      alert("Chưa đúng định dạng. Hãy ngăn cách các cột bằng dấu gạch đứng |");
+      return;
+    }
+    vocabList = replaceAll ? parsed : [...vocabList, ...parsed];
+    localStorage.setItem("med_vocab_v1", JSON.stringify(vocabList));
+    applyFilter();
+    closeImportModal();
+    alert(`Đã cập nhật thành công ${parsed.length} từ vựng!`);
+  }
+
+  function resetDefaultVocab() {
+    vocabList = [...DEFAULT_VOCAB];
+    localStorage.removeItem("med_vocab_v1");
+    applyFilter();
+    closeImportModal();
+  }
+
+  function shareApp() {
+    const url = window.location.href;
+    if (navigator.share) {
+      navigator.share({
+        title: "Học Từ Vựng Tiếng Anh Y Khoa (Unit 1)",
+        text: "Cùng luyện Nghe - Nói - Viết 32 từ vựng Tiếng Anh chuyên ngành Y khoa nhé!",
+        url: url
+      });
+    } else {
+      navigator.clipboard.writeText(url);
+      alert("Đã sao chép đường link trang web! Bạn có thể dán gửi cho các bạn trong nhóm Zalo/lớp học.");
+    }
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    document.getElementById("themeBtn").textContent = isDark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+  }
+
+  // Khởi tạo ban đầu
+  renderList();
+  updatePracticeCards();
+</script>
+</body>
+</html>
